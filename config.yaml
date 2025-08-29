@@ -1,0 +1,2 @@
+singleuser:
+  image: hub.opensciencegrid.org/mwestphall/jupyerhub-ap

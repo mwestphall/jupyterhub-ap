@@ -1,0 +1,32 @@
+services:
+  ep:
+    image: htcondor/execute
+    #image: almalinux:9
+    environment:
+      USE_POOL_PASSWORD: yes
+      CONDOR_HOST: "cm"
+    volumes:
+      - ./pool-passwd:/etc/condor/passwords-orig.d
+  cm:
+    image: htcondor/cm
+    #image: almalinux:9
+    ports: 
+      - "9618:9618"
+    environment:
+      USE_POOL_PASSWORD: yes
+      CONDOR_HOST: "cm"
+    volumes:
+      - ./pool-passwd:/etc/condor/passwords-orig.d
+
+  submit:
+    image: hub.opensciencegrid.org/opensciencegrid/jupyter-ap
+    #image: almalinux:9
+    build:
+      context: .
+    environment:
+      USE_POOL_PASSWORD: yes
+      CONDOR_HOST: "cm"
+    ports: 
+      - "8888:8888"
+    volumes:
+      - ./pool-passwd:/etc/condor/passwords-orig.d

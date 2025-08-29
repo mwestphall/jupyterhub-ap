@@ -1,0 +1,5 @@
+resources:
+- cm.yaml
+- ep.yaml
+- submit.yaml
+- passwd.yaml

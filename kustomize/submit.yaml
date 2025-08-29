@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: submit
+  labels:
+    app: submit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: submit
+  template:
+    metadata:
+      labels:
+        app: submit
+    spec:
+      containers:
+      - name: submit
+        image: hub.opensciencegrid.org/opensciencegrid/jupyter-ap
+        env:
+        - name: USE_POOL_PASSWORD
+          value: "yes"
+        - name: CONDOR_HOST
+          value: cm.default.svc.cluster.local
+        volumeMounts:
+        - name: pool-passwd
+          mountPath: /etc/condor/passwords-orig.d/
+      volumes:
+      - name: pool-passwd
+        configMap:
+          name: pool-passwd

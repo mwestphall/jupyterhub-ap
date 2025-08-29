@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cm
+  labels:
+    app: cm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cm
+  template:
+    metadata:
+      labels:
+        app: cm
+    spec:
+      containers:
+      - name: cm
+        image: htcondor/cm
+        env:
+        - name: USE_POOL_PASSWORD
+          value: "yes"
+        volumeMounts:
+        - name: pool-passwd
+          mountPath: /etc/condor/passwords-orig.d/
+      volumes:
+      - name: pool-passwd
+        configMap:
+          name: pool-passwd
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cm
+spec:
+  selector:
+    app: cm
+  ports:
+    - protocol: TCP
+      port: 9618
+      targetPort: 9618

@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ep
+  labels:
+    app: ep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ep
+  template:
+    metadata:
+      labels:
+        app: ep
+    spec:
+      containers:
+      - name: ep
+        image: htcondor/execute
+        env:
+        - name: USE_POOL_PASSWORD
+          value: "yes"
+        - name: CONDOR_HOST
+          value: cm.default.svc.cluster.local
+        volumeMounts:
+        - name: pool-passwd
+          mountPath: /etc/condor/passwords-orig.d/
+      volumes:
+      - name: pool-passwd
+        configMap:
+          name: pool-passwd

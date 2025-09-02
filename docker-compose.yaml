@@ -19,7 +19,7 @@ services:
       - ./pool-passwd:/etc/condor/passwords-orig.d
 
   submit:
-    image: hub.opensciencegrid.org/opensciencegrid/jupyter-ap
+    image: hub.opensciencegrid.org/mwestphall/jupyter-ap
     #image: almalinux:9
     build:
       context: .

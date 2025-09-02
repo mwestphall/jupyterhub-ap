@@ -3,3 +3,5 @@ resources:
 - ep.yaml
 - submit.yaml
 - passwd.yaml
+- namespace.yaml
+- jupyterhub-passwd.yaml

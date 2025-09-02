@@ -1,2 +1,22 @@
 singleuser:
-  image: hub.opensciencegrid.org/mwestphall/jupyerhub-ap
+  uid: 0
+  image: 
+    name: hub.opensciencegrid.org/mwestphall/jupyter-ap
+    tag:  latest
+  cmd:
+   - /bin/startup.sh
+  networkPolicy:
+    enabled: false
+  extraEnv:
+    USE_POOL_PASSWORD: "yes"
+    CONDOR_HOST: "cm.default.svc.cluster.local"
+  storage:
+    extraVolumes:
+    - name: pool-passwd
+      configMap:
+        name: pool-passwd
+    extraVolumeMounts:
+    - name: pool-passwd
+      mountPath: /etc/condor/passwords-orig.d/
+
+

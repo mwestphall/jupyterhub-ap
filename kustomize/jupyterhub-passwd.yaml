@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pool-passwd
+  namespace: jupyterhub
+data:
+  POOL: "pool-passwd"

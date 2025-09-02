@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: submit
-        image: hub.opensciencegrid.org/opensciencegrid/jupyter-ap
+        image: hub.opensciencegrid.org/mwestphall/jupyter-ap
         env:
         - name: USE_POOL_PASSWORD
           value: "yes"
